@@ -7,9 +7,9 @@ Partie 1 - Sécurité des données
 | api      | Application web et API de suivi                        | Joignable uniquement à travers le proxy                            | Aucun                      |
 | db       | Base de données managée                                 | Joignable uniquement depuis les autres conteneurs                  | `pignada_db-donnees`       |
 | stockage | Stockage objet, compartiment `pignada-preuves`          | `http://127.0.0.1:8333`                                            | `pignada_stockage-donnees` |
--
+
 Exercice 2
 -
 
-Faille D
-Analyser
+Faille D - Analyser
+
