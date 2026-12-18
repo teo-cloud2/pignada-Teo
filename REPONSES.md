@@ -35,3 +35,11 @@ L'envoyer dans le même courrier centralise tous les moyens de se connecter au c
 La vérification a échouée car la clé de chiffrement du premier fichier n'est pas le même que celui du fichier modifié.
 
 La signature permet de prouver que le bon vient de Pignada car la clé privée est propre à Pignada. Si la clé s'avère volée cela créerait une usurpation d'identité et impacterait la confidentialité et l'intégrité
+
+Exercice 4
+-
+Première commande : Méthode utilisée GET, code obtenu 404, correspond à une erreur qui indique que la page n'existe pas.
+
+Deuxième commande : Méthode utilisée GET, code obtenu 401, correspond à un manque d'identifiants valides.
+
+Troisième commande : Méthode utilisée POST, code obtenu 401, correspond à un manque d'identifiants valide.
