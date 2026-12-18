@@ -19,3 +19,9 @@ Faille D - Analyser
 | B | Contenu du compartiment `pignada-preuves` : bons de livraison en PDF contenant des données clients | Compartiment rendu public par une politique d'accès trop permissive, sans clé d'accès demandée (mauvaise configuration) | Fuite de données par accès non autorisé |
 | C | Accès complet au compte `admin` et à tout ce qu'il peut faire | Mot de passe faible et prévisible, sans limitation des tentatives de connexion | Attaque par force brute ou par dictionnaire |
 | D | Liste complète des clients via `/api/admin/clients` | Le serveur ne vérifie pas le rôle : un jeton de chauffeur suffit pour accéder à la route admin (contrôle d'accès défaillant) | Élévation de privilèges |
+
+Mesures contre la faille C :
+
+- Mots de passes robustes
+- MFA
+- Un mot de passe différent partout

@@ -74,11 +74,11 @@ def suivi():
     numero = request.args.get("numero", "")
     requete = (
         "SELECT numero, statut, ville, date_prevue::text "
-        "FROM livraisons WHERE numero = '" + numero + "'"
+        "FROM livraisons WHERE numero = %s"
     )
     try:
         with connexion_base() as base:
-            lignes = base.execute(requete).fetchall()
+            lignes = base.execute(requete, (numero,)).fetchall()
     except psycopg.Error as erreur:
         return jsonify(erreur=str(erreur).strip()), 500
     if not lignes:
@@ -107,7 +107,6 @@ def connexion():
         return jsonify(erreur="Identifiant ou mot de passe incorrect"), 401
     jeton = jetons.dumps({"id": ligne[0], "identifiant": ligne[1], "role": ligne[3]})
     return jsonify(jeton=jeton, role=ligne[3], nom=ligne[4])
-
 
 @app.get("/api/livraisons")
 @authentification_requise
@@ -179,6 +178,8 @@ def lien_bon(numero):
 @authentification_requise
 def admin_clients():
     """Liste complète des clients, réservée aux administrateurs."""
+    if g.utilisateur["role"] != "admin":
+        return jsonify({"erreur": "Accès refusé"}), 403
     with connexion_base() as base:
         lignes = base.execute(
             "SELECT id, nom, adresse, ville, telephone, courriel FROM clients ORDER BY id"
