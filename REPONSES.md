@@ -13,3 +13,9 @@ Exercice 2
 
 Faille D - Analyser
 
+| Faille | Données exposées | Cause du support de cours | Menace de la séance précédente |
+|--------|------------------|---------------------------|--------------------------------|
+| A | Table `clients` (nom, téléphone, adresse, ville) et table `utilisateurs` (identifiant, empreinte du mot de passe, rôle, nom) | La saisie `numero` est insérée telle quelle dans la requête SQL au lieu d'une requête paramétrée. Le message d'erreur détaillé aide aussi l'attaquant. | Injection SQL |
+| B | Contenu du compartiment `pignada-preuves` : bons de livraison en PDF contenant des données clients | Compartiment rendu public par une politique d'accès trop permissive, sans clé d'accès demandée (mauvaise configuration) | Fuite de données par accès non autorisé |
+| C | Accès complet au compte `admin` et à tout ce qu'il peut faire | Mot de passe faible et prévisible, sans limitation des tentatives de connexion | Attaque par force brute ou par dictionnaire |
+| D | Liste complète des clients via `/api/admin/clients` | Le serveur ne vérifie pas le rôle : un jeton de chauffeur suffit pour accéder à la route admin (contrôle d'accès défaillant) | Élévation de privilèges |
