@@ -49,6 +49,7 @@ La version de TLS qui a été négociéer est la version 1.3. La suite correspon
 Curl refuse le certificat de Pignada sans l'option --cacert car le certificat de Piganada est signé en privé. Celui de cyber.gouv.fr a été signée publiquement.
 
 La clé ca.key ne doit jamais rester sur le même serveur que les certificats qu'elle signe car en cas de compromission du serveur, l'attquant pourra distribuer de faux certificats que les autres verront comme authentiques.
+
 ---
 Partie 2 - Sécurité des applciations
 ---
@@ -89,8 +90,8 @@ L’analyse initiale de l’image `pignada-api:1.0`, basée sur Alpine 3.18.6, d
 - 14 vulnérabilités LOW.
 
 La présence de vulnérabilités critiques et élevées dans l’image de base et dans les bibliothèques Python justifiait une mise à jour prioritaire.
-
-### Vulnérabilités les plus graves
+- 
+Vulnérabilités les plus graves :
 
 Le rapport Trivy fournit les niveaux de gravité, mais pas les scores CVSS numériques. Les vulnérabilités HIGH restantes après la première mise à jour sont les suivantes :
 
@@ -101,10 +102,8 @@ Le rapport Trivy fournit les niveaux de gravité, mais pas les scores CVSS numé
 | CVE-2026-124747 | busybox, busybox-binsh, ssl_client | HIGH | 1.38.0-r12 | Débordement de tampon dans `wget` lors d’une reprise FTP |
 
 Les trois vulnérabilités CRITICAL présentes avant correction ont été supprimées par la mise à jour de l’image de base.
-
-## Vérification
-
-### Nombre de vulnérabilités avant et après
+-
+Vérification :
 
 | Niveau de gravité | Avant correction<br>Alpine 3.18.6 | Après mise à jour<br>Alpine 3.25.1 | Après correctifs complémentaires<br>cible |
 |---|---:|---:|---:|
@@ -114,7 +113,7 @@ Les trois vulnérabilités CRITICAL présentes avant correction ont été suppri
 | LOW | 14 | 4 | 0 |
 | **TOTAL** | **49** | **16** | **0** |
 
-### Répartition par composant
+Répartition par composant :
 
 | Composant | Avant | Après mise à jour | Réduction |
 |---|---:|---:|---:|
@@ -130,8 +129,8 @@ La mise à jour vers Alpine 3.25.1 a permis de supprimer :
 - 10 vulnérabilités LOW sur 14.
 
 Le nombre total de vulnérabilités est passé de **49 à 16**, soit une réduction de **67,3 %**.
-
-## Vulnérabilités restantes
+-
+Vulnérabilités restantes :
 
 Après la mise à jour vers Alpine 3.25.1, **16 résultats** restent détectés, correspondant à **8 vulnérabilités uniques**.
 
@@ -149,3 +148,13 @@ Après la mise à jour vers Alpine 3.25.1, **16 résultats** restent détectés,
 Les 16 résultats sont supérieurs au nombre de vulnérabilités uniques, car les CVE de `busybox` sont comptées plusieurs fois : pour `busybox`, `busybox-binsh` et `ssl_client`.
 
 Pour que l'image ne vieillisse plus sans que personne ne le remarque il faut mettre les image en latest et faire un script qui fasse les mises à jours automatiquement avec une tâche cron.
+
+Exercice 8
+-
+Après la restauration les 2 livraisons témoins sont passées en livraison validées car elle ont récupérées leurs anciens statuts.
+
+L'exercice permet de montrer que la fréquence des sauvegardes et le RPO est qu'en faisant des sauvegardes régulières, le RPO peut être respecté selon sa demande.
+
+La règle 3-2-1 dit qu'il faut 3 jeux de données, 2 différentes et 1 en ligne. Il faudrait placer les copies dans un environnement isolé de sauvegarde à Pignada.
+
+La sauvegarde est chiffrée pour qu'en cas de ransomware, celle ci ne soit pas modifiée. Si la phrase de passe est perdue, ce jeu de sauvegarde ne sera pas déchiffrable.
