@@ -31,3 +31,7 @@ Exercice 3
 
 Pignada devrait avec le client s'échanger le mot de passe à l'aide de clé de chiffrement, en utilisant le chiffrement asymétrique car il permet une sécurité supplémentaire par rapport au chiffrement simple
 L'envoyer dans le même courrier centralise tous les moyens de se connecter au compte donc il faut détacher ces 2 informations.
+
+La vérification a échouée car la clé de chiffrement du premier fichier n'est pas le même que celui du fichier modifié.
+
+La signature permet de prouver que le bon vient de Pignada car la clé privée est propre à Pignada. Si la clé s'avère volée cela créerait une usurpation d'identité et impacterait la confidentialité et l'intégrité
