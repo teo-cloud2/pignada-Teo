@@ -43,3 +43,9 @@ Première commande : Méthode utilisée GET, code obtenu 404, correspond à une 
 Deuxième commande : Méthode utilisée GET, code obtenu 401, correspond à un manque d'identifiants valides.
 
 Troisième commande : Méthode utilisée POST, code obtenu 401, correspond à un manque d'identifiants valide.
+
+La version de TLS qui a été négociéer est la version 1.3. La suite correspond au type de chiffrement, au type de hachage.
+
+Curl refuse le certificat de Pignada sans l'option --cacert car le certificat de Piganada est signé en privé. Celui de cyber.gouv.fr a été signée publiquement.
+
+La clé ca.key ne doit jamais rester sur le même serveur que les certificats qu'elle signe car en cas de compromission du serveur, l'attquant pourra distribuer de faux certificats que les autres verront comme authentiques.
