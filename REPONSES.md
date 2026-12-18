@@ -25,3 +25,9 @@ Mesures contre la faille C :
 - Mots de passes robustes
 - MFA
 - Un mot de passe différent partout
+
+Exercice 3
+-
+
+Pignada devrait avec le client s'échanger le mot de passe à l'aide de clé de chiffrement, en utilisant le chiffrement asymétrique car il permet une sécurité supplémentaire par rapport au chiffrement simple
+L'envoyer dans le même courrier centralise tous les moyens de se connecter au compte donc il faut détacher ces 2 informations.
